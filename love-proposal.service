@@ -1,0 +1,23 @@
+# systemd service unit (alternative to PM2)
+# Copy to: /etc/systemd/system/love-proposal.service
+# Enable:
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now love-proposal
+# Logs:
+#   sudo journalctl -u love-proposal -f
+
+[Unit]
+Description=Love Proposal Full-Stack Web App
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/love-proposal
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /var/www/love-proposal/server/index.mjs
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
