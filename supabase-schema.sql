@@ -70,6 +70,13 @@ alter table public.memory_photos       enable row level security;
 alter table public.reasons             enable row level security;
 alter table public.proposal_responses  enable row level security;
 
+-- Explicit grants (required on newer Supabase projects)
+grant usage on schema public to anon, authenticated;
+grant select on public.site_settings, public.memories, public.memory_photos, public.reasons to anon, authenticated;
+grant insert on public.proposal_responses to anon, authenticated;
+grant all on public.site_settings, public.memories, public.memory_photos, public.reasons to authenticated;
+grant select on public.proposal_responses to authenticated;
+
 -- Public read
 create policy "public read settings" on public.site_settings for select using (true);
 create policy "public read memories" on public.memories      for select using (true);

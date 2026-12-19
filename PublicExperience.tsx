@@ -213,9 +213,10 @@ export function PublicExperience() {
     [activeSlug]
   );
 
-  // Cleanly upgrade `/` -> `/for/<romantic-slug>` once slug is loaded
+  // Cleanly upgrade `/` (or `/<repo>/`) -> `/for/<romantic-slug>` once slug is loaded
   useEffect(() => {
-    if (window.location.pathname === '/') {
+    const base = import.meta.env.BASE_URL || '/';
+    if (window.location.pathname === '/' || window.location.pathname === base) {
       window.history.replaceState(null, '', buildChapterPath(activeSlug, 'story'));
     }
   }, [activeSlug]);
@@ -389,7 +390,7 @@ export function PublicExperience() {
       {backendMode === 'local' && (
         <div className="relative z-40 border-b border-gold-300/20 bg-wine-900/90 px-4 py-2 text-center text-xs text-gold-200">
           Local Preview Mode — edit names, DOB, met date, romantic URL, 6-page letter &amp; 2 photo pages at{' '}
-          <a href="/admin" className="font-semibold underline underline-offset-2">
+          <a href={`${import.meta.env.BASE_URL || '/'}admin`} className="font-semibold underline underline-offset-2">
             /admin
           </a>
         </div>

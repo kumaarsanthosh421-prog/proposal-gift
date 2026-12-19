@@ -230,7 +230,7 @@ export function AdminDashboard() {
 
           <div className="flex flex-wrap items-center gap-2">
             <a
-              href="/"
+              href={import.meta.env.BASE_URL || '/'}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-gold-300/35 bg-gold-300/10 px-4 text-xs font-medium text-gold-200 transition hover:bg-gold-300/20"

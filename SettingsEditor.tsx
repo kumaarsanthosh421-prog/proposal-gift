@@ -126,7 +126,11 @@ export function SettingsEditor() {
 
   const cleanSlug =
     slugifyRomanticPath(form.romantic_slug) || 'for-my-chellam';
-  const romanticFullUrl = `${window.location.origin}/for/${cleanSlug}`;
+  const basePrefix =
+    (import.meta.env.BASE_URL || '/') === '/'
+      ? ''
+      : (import.meta.env.BASE_URL || '').replace(/\/+$/, '');
+  const romanticFullUrl = `${window.location.origin}${basePrefix}/for/${cleanSlug}`;
 
   const suggestedSlugFromNames = (() => {
     const a = slugifyRomanticPath(form.your_name);

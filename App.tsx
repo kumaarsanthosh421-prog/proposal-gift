@@ -4,9 +4,11 @@ import { PublicExperience } from './components/PublicExperience';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 
 export function App() {
+  const base = import.meta.env.BASE_URL || '/';
+
   return (
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
+      <BrowserRouter basename={base}>
         <Routes>
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/for/:slug/:chapter" element={<PublicExperience />} />

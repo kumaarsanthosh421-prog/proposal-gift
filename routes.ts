@@ -150,14 +150,31 @@ export const LETTER_PAGE_POPUPS: Array<{
   },
 ];
 
+function getBasePrefix(): string {
+  const raw = import.meta.env.BASE_URL || '/';
+  return raw === '/' ? '' : raw.replace(/\/+$/, '');
+}
+
+export function stripBasePath(pathname: string): string {
+  const prefix = getBasePrefix();
+  if (!prefix) return pathname || '/';
+  if (pathname === prefix) return '/';
+  if (pathname.startsWith(`${prefix}/`)) {
+    return pathname.slice(prefix.length) || '/';
+  }
+  return pathname || '/';
+}
+
 export function buildChapterPath(slug: string, chapterId: ChapterId): string {
+  const prefix = getBasePrefix();
   const safeSlug = slug.trim() || 'for-my-chellam';
   const meta = CHAPTER_MAP[chapterId];
-  return meta.pathSuffix ? `/for/${safeSlug}/${meta.pathSuffix}` : `/for/${safeSlug}`;
+  const rel = meta.pathSuffix ? `/for/${safeSlug}/${meta.pathSuffix}` : `/for/${safeSlug}`;
+  return `${prefix}${rel}`;
 }
 
 export function parseChapterFromPathname(pathname: string): ChapterId | null {
-  const parts = pathname.toLowerCase().split('/').filter(Boolean);
+  const parts = stripBasePath(pathname).toLowerCase().split('/').filter(Boolean);
   if (parts.length < 3) return null;
   if (parts[0] !== 'for' && parts[0] !== 'love') return null;
   const suffix = parts[2];
@@ -166,7 +183,7 @@ export function parseChapterFromPathname(pathname: string): ChapterId | null {
 }
 
 export function parseSlugFromPathname(pathname: string): string | null {
-  const parts = pathname.split('/').filter(Boolean);
+  const parts = stripBasePath(pathname).split('/').filter(Boolean);
   if (parts.length >= 2 && (parts[0] === 'for' || parts[0] === 'love')) {
     return parts[1];
   }
